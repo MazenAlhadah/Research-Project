@@ -48,7 +48,7 @@ desktop.ini
 *.keras
 
 # Dataset files
-data/
+data/raw/
 dataset/
 datasets/
 

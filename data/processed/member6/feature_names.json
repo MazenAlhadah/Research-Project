@@ -1,0 +1,17 @@
+[
+  "numeric__age",
+  "numeric__hypertension",
+  "numeric__heart_disease",
+  "numeric__bmi",
+  "numeric__HbA1c_level",
+  "numeric__blood_glucose_level",
+  "categorical__gender_Female",
+  "categorical__gender_Male",
+  "categorical__gender_Other",
+  "categorical__smoking_history_No Info",
+  "categorical__smoking_history_current",
+  "categorical__smoking_history_ever",
+  "categorical__smoking_history_former",
+  "categorical__smoking_history_never",
+  "categorical__smoking_history_not current"
+]

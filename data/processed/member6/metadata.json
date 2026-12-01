@@ -1,0 +1,86 @@
+{
+  "raw_dataset_path": "DATA/diabetes_prediction_dataset.csv",
+  "original_row_count": 100000,
+  "original_col_count": 9,
+  "duplicates_removed": 3854,
+  "cleaned_row_count": 96146,
+  "train_size": 76916,
+  "test_size": 19230,
+  "test_fraction": 0.2,
+  "random_state": 42,
+  "target_column": "diabetes",
+  "class_distribution": {
+    "raw": {
+      "0": {
+        "count": 91500,
+        "pct": 91.5
+      },
+      "1": {
+        "count": 8500,
+        "pct": 8.5
+      }
+    },
+    "cleaned": {
+      "0": {
+        "count": 87664,
+        "pct": 91.178
+      },
+      "1": {
+        "count": 8482,
+        "pct": 8.822
+      }
+    },
+    "train": {
+      "0": {
+        "count": 70130,
+        "pct": 91.1774
+      },
+      "1": {
+        "count": 6786,
+        "pct": 8.8226
+      }
+    },
+    "test": {
+      "0": {
+        "count": 17534,
+        "pct": 91.1804
+      },
+      "1": {
+        "count": 1696,
+        "pct": 8.8196
+      }
+    }
+  },
+  "raw_numeric_features_scaled": [
+    "age",
+    "hypertension",
+    "heart_disease",
+    "bmi",
+    "HbA1c_level",
+    "blood_glucose_level"
+  ],
+  "raw_categorical_features_encoded": [
+    "gender",
+    "smoking_history"
+  ],
+  "encoded_feature_names": [
+    "numeric__age",
+    "numeric__hypertension",
+    "numeric__heart_disease",
+    "numeric__bmi",
+    "numeric__HbA1c_level",
+    "numeric__blood_glucose_level",
+    "categorical__gender_Female",
+    "categorical__gender_Male",
+    "categorical__gender_Other",
+    "categorical__smoking_history_No Info",
+    "categorical__smoking_history_current",
+    "categorical__smoking_history_ever",
+    "categorical__smoking_history_former",
+    "categorical__smoking_history_never",
+    "categorical__smoking_history_not current"
+  ],
+  "encoded_feature_count": 15,
+  "scaling_and_encoding_methodology": "Aligned with Member 5 (member5_.ipynb), Wrapper_Methods.ipynb, and member3 mypart3.py: StandardScaler on numeric/binary columns (age, hypertension, heart_disease, bmi, HbA1c_level, blood_glucose_level) + OneHotEncoder(handle_unknown='ignore', sparse_output=False) without drop='first' on (gender, smoking_history). Note: Member 4 (member4_pca (1).ipynb) scaled all 15 columns including one-hot dummies; Member 5's convention is preserved here.",
+  "preprocessing_fit_transform_procedure": "1) drop_duplicates() + dropna(subset=['diabetes']) on raw CSV; 2) stratified 80/20 train_test_split(random_state=42); 3) preprocessor.fit_transform(X_train) on training split only; 4) preprocessor.transform(X_test) on held-out test split."
+}

@@ -1,0 +1,10 @@
+Feature,Rank,Method
+hypertension,1,Chi-Square
+heart_disease,2,Chi-Square
+smoking_history,3,Chi-Square
+blood_glucose_level,1,ANOVA
+HbA1c_level,2,ANOVA
+age,3,ANOVA
+HbA1c_level,1,Mutual Information
+blood_glucose_level,2,Mutual Information
+age,3,Mutual Information
