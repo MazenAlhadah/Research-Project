@@ -1,0 +1,18 @@
+Experiment,Track,Scaling,Imbalance,Kernel / Features,Accuracy,Precision,Recall,F1,ROC-AUC,PR-AUC,TN,FP,FN,TP,Fit Time (s)
+E1: No Scaling | None | All 15,"Track A (Full 76,916 LinearSVC)",None,None,Linear / None (15),0.9592,0.8918,0.612,0.7259,0.9595,0.8153,17408,126,658,1038,0.24
+E2: StandardScaler | None | All 15,"Track A (Full 76,916 LinearSVC)",StandardScaler,None,Linear / None (15),0.9597,0.8939,0.6162,0.7295,0.9595,0.8166,17410,124,651,1045,0.15
+E3: MinMaxScaler | None | All 15,"Track A (Full 76,916 LinearSVC)",MinMaxScaler,None,Linear / None (15),0.9596,0.8944,0.6144,0.7284,0.9595,0.8165,17411,123,654,1042,0.16
+E4: StandardScaler | SMOTE | All 15,"Track A (Full 76,916 LinearSVC)",StandardScaler,SMOTE,Linear / None (15),0.8846,0.4255,0.8827,0.5742,0.96,0.8161,15513,2021,199,1497,0.42
+E5: StandardScaler | Balanced | All 15,"Track A (Full 76,916 LinearSVC)",StandardScaler,Class Weights,Linear / None (15),0.8848,0.4258,0.8797,0.5738,0.96,0.8159,15522,2012,204,1492,0.16
+E6: StandardScaler | SMOTE | SelectKBest(6),"Track A (Full 76,916 LinearSVC)",StandardScaler,SMOTE,Linear / SelectKBest (k=6),0.8808,0.4165,0.8774,0.5648,0.9593,0.8148,15449,2085,208,1488,0.4
+E7: StandardScaler | SMOTE | PCA(95%),"Track A (Full 76,916 LinearSVC)",StandardScaler,SMOTE,Linear / PCA (95% var),0.8843,0.4246,0.8779,0.5724,0.9598,0.8153,15516,2018,207,1489,0.4
+Full_SVC_RBF (Std | None),"Track B1 (Full 76,916 SVC)",StandardScaler,None,RBF / All 15,0.9626,0.9701,0.5938,0.7366,0.9296,0.8135,17503,31,689,1007,24.42
+Full_SVC_Poly3 (Std | None),"Track B1 (Full 76,916 SVC)",StandardScaler,None,Poly (d=3) / All 15,0.964,0.9808,0.6038,0.7474,0.9474,0.8263,17514,20,672,1024,26.23
+Full_SVC_RBF_Bal (Std | Balanced),"Track B1 (Full 76,916 SVC)",StandardScaler,Class Weights,RBF / All 15,0.8835,0.4253,0.9151,0.5807,0.9643,0.8147,15437,2097,144,1552,67.17
+Sub15k_NoScale_RBF,Track B2 (15k Stratified SVC),None,None,RBF / All 15,0.9423,1.0,0.3455,0.5136,0.9458,0.7614,17534,0,1110,586,0.82
+Sub15k_Std_Linear,Track B2 (15k Stratified SVC),StandardScaler,None,Linear / All 15,0.9596,0.9021,0.6085,0.7268,0.9579,0.8135,17422,112,664,1032,0.89
+Sub15k_Std_RBF,Track B2 (15k Stratified SVC),StandardScaler,None,RBF / All 15,0.9614,0.9483,0.5949,0.7312,0.8912,0.7924,17479,55,687,1009,0.69
+Sub15k_MinMax_RBF,Track B2 (15k Stratified SVC),MinMaxScaler,None,RBF / All 15,0.9589,0.952,0.5619,0.7067,0.9459,0.8087,17486,48,743,953,0.74
+Sub15k_Std_Poly3,Track B2 (15k Stratified SVC),StandardScaler,None,Poly (d=3) / All 15,0.9626,0.9381,0.6167,0.7442,0.9353,0.8128,17465,69,650,1046,0.86
+Sub15k_Std_SMOTE_RBF,Track B2 (15k Stratified SVC),StandardScaler,SMOTE,RBF / All 15,0.8869,0.4318,0.8945,0.5825,0.9585,0.7671,15538,1996,179,1517,6.77
+Sub15k_Std_Bal_RBF,Track B2 (15k Stratified SVC),StandardScaler,Class Weights,RBF / All 15,0.8906,0.441,0.8968,0.5913,0.9579,0.7637,15606,1928,175,1521,1.91

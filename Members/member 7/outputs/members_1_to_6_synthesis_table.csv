@@ -1,0 +1,9 @@
+Member,Paradigm,Method,Output Dim,Primary Metric,Interpretability,Pipeline Role
+Member 1,Filter Selection,Chi-Square (Categorical),4 categorical,"hypertension=2810.28, heart_disease=2245.61",High (Original),Fast univariate categorical screening
+Member 1,Filter Selection,ANOVA F-test (Numeric),4 numeric,"glucose=16762.24, HbA1c=15119.77",High (Original),Top-4 yields CV F1=0.7220 (M3)
+Member 1,Filter Selection,Mutual Information,8 raw,"HbA1c=0.1336, glucose=0.1152",High (Original),Captures nonlinear glycemic dependency
+Member 2/3,Wrapper Selection,RFECV + 5x5 Nested CV,15 encoded,"CV F1=0.7299, Test F1=0.7362 (5/5 k*=15)",High (Original),Confirms all 15 features carry signal
+Member 4,Linear Extraction,PCA (All-15 Scaled),12 PCs (95% var),"PC1+PC2=27.63%, PC1..12=96.19%",Moderate (Loadings),Rank=13 (PC14=PC15=0); dummy-dominated
+Member 5,Supervised Extraction,LDA (LD1),1 component,"CV F1=0.7001, Test F1=0.7000",Moderate (Weights),Max linear separation; 1D bottleneck
+Member 6,Manifold (Local),"t-SNE (N=5,000)",2D layout,"Trustworthiness=0.9955 (p=15), KL=0.8864 (p=30)",Visual Overlays,Non-parametric exploratory visualization
+Member 6,Manifold (Local),"Modified LLE (N=5,000)",2D layout,Trustworthiness=0.7070..0.8181 (k=10..50),Visual Overlays,Sensitive to discrete one-hot ties

@@ -1,0 +1,11 @@
+Method,Paradigm,Train Shape (n x k),Test Shape (n x k),k,Compression Ratio,Retained / Constructed Axes
+Raw Input,Baseline,"76,916 x 8","19,230 x 8",8,8/15 (53.3%),8 raw predictors (6 num/bin + 2 string nominal)
+Canonical Encoded,Baseline,"76,916 x 15","19,230 x 15",15,15/15 (100.0%),15 encoded cols (6 scaled + 9 one-hot)
+"SelectKBest (ANOVA, k=4)",Filter Selection,"76,916 x 4","19,230 x 4",4,4/15 (26.7%),"numeric__age, numeric__bmi, numeric__HbA1c_level, numeric__blood_glucose_level"
+"SelectKBest (MI, k=4)",Filter Selection,"76,916 x 4","19,230 x 4",4,4/15 (26.7%),"numeric__age, numeric__bmi, numeric__HbA1c_level, numeric__blood_glucose_level"
+"RFE (LogReg, k=4)",Wrapper Selection,"76,916 x 4","19,230 x 4",4,4/15 (26.7%),"numeric__HbA1c_level, numeric__blood_glucose_level, categorical__gender_Female, categorical__gender_Male"
+"SelectFromModel (L1, median)",Embedded Selection,"76,916 x 8","19,230 x 8",8,8/15 (53.3%),"numeric__age, numeric__hypertension, numeric__heart_disease, numeric__bmi, numeric__HbA1c_level, numeric__blood_glucose_level, categorical__gender_Female, categorical__smoking_history_No Info"
+"PCA (95% var, M5 scaling)",Linear Extraction,"76,916 x 9","19,230 x 9",9,9/15 (60.0%),9 PCs (97.05% var)
+"PCA (95% var, M4 all-15 scaled)",Linear Extraction,"76,916 x 12","19,230 x 12",12,12/15 (80.0%),12 PCs (96.19% var)
+"PCA (k=2, M5 scaling)",Linear Extraction,"76,916 x 2","19,230 x 2",2,2/15 (13.3%),PC1+PC2 (39.05% var)
+LDA (n_components=1),Supervised Extraction,"76,916 x 1","19,230 x 1",1,1/15 (6.7%),LD1 (max C-1 = 1 discriminant axis)
